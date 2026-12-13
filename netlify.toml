@@ -1,0 +1,15 @@
+[build]
+  publish = "."
+  command = "echo 'No build required'"
+
+[[redirects]]
+  from = "/health"
+  to = "https://api.auus97.cc.cd/health"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/v1/*"
+  to = "https://api.auus97.cc.cd/v1/:splat"
+  status = 200
+  force = true
