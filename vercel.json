@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "https://api.auus97.cc.cd/health"
+    },
+    {
+      "source": "/v1/:path*",
+      "destination": "https://api.auus97.cc.cd/v1/:path*"
+    }
+  ]
+}
