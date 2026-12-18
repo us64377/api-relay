@@ -4,6 +4,7 @@ const MAGPIE='https://magpie.auus97.cc.cd';
 const port=process.env.PORT||3000;
 http.createServer((req,res)=>{
   const magpie=req.url.startsWith('/magpie/v1/');
+  if(req.url=='/'||req.url=='/health')return res.end('ok');
   if(!magpie&&!req.url.startsWith('/v1/')&&req.url!=='/health'){res.writeHead(404);return res.end('not found');}
   const u=new URL(magpie?MAGPIE+req.url.slice(7):TARGET+req.url);
   const headers={...req.headers,host:u.host};
