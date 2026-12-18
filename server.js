@@ -1,9 +1,11 @@
 const http=require('http'),https=require('https');
 const TARGET=process.env.TARGET||'https://api.auus97.cc.cd';
+const MAGPIE='https://magpie.auus97.cc.cd';
 const port=process.env.PORT||3000;
 http.createServer((req,res)=>{
-  if(!req.url.startsWith('/v1/')&&req.url!=='/health'){res.writeHead(404);return res.end('not found');}
-  const u=new URL(TARGET+req.url);
+  const magpie=req.url.startsWith('/magpie/v1/');
+  if(!magpie&&!req.url.startsWith('/v1/')&&req.url!=='/health'){res.writeHead(404);return res.end('not found');}
+  const u=new URL(magpie?MAGPIE+req.url.slice(7):TARGET+req.url);
   const headers={...req.headers,host:u.host};
   delete headers['content-length'];
   const r=https.request(u,{method:req.method,headers},up=>{
